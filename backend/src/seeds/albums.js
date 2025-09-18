@@ -2,6 +2,11 @@ import mongoose from "mongoose";
 import { Song } from "../models/song.model.js";
 import { Album } from "../models/album.model.js";
 import { config } from "dotenv";
+import path from "path";
+
+// Load .env from backend folder
+config({ path: path.resolve(process.cwd(), "../../.env") });
+
 
 config();
 
@@ -16,20 +21,20 @@ const seedDatabase = async () => {
 		// First, create all songs
 		const createdSongs = await Song.insertMany([
 			{
-				title: "City Rain",
-				artist: "Urban Echo",
-				imageUrl: "/cover-images/7.jpg",
-				audioUrl: "/songs/7.mp3",
+				title: "Young and Beautiful",
+				artist: "Lana Del Rey",
+				imageUrl: "/cover-images/lana.jpeg",
+				audioUrl: "/songs/lana1.mp3",
 				plays: Math.floor(Math.random() * 5000),
-				duration: 39, // 0:39
+				duration: 236, // 3 min 56 sec
 			},
 			{
-				title: "Neon Lights",
-				artist: "Night Runners",
-				imageUrl: "/cover-images/5.jpg",
-				audioUrl: "/songs/5.mp3",
+				title: "Say Yes To Heaven",
+				artist: "Lana Del Rey",
+				imageUrl: "/cover-images/lana2.jpeg",
+				audioUrl: "/songs/lana2.mp3",
 				plays: Math.floor(Math.random() * 5000),
-				duration: 36, // 0:36
+				duration: 206, // 0:36
 			},
 			{
 				title: "Urban Jungle",
@@ -132,9 +137,9 @@ const seedDatabase = async () => {
 		// Create albums with references to song IDs
 		const albums = [
 			{
-				title: "Urban Nights",
-				artist: "Various Artists",
-				imageUrl: "/albums/1.jpg",
+				title: "Lana Del Rey",
+				artist: "Lana del rey",
+				imageUrl: "/albums/lanacover.jpg",
 				releaseYear: 2024,
 				songs: createdSongs.slice(0, 4).map((song) => song._id),
 			},

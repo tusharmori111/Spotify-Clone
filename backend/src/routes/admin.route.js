@@ -1,10 +1,10 @@
 import { Router } from "express";
-import { createSong,deleteSong,createAlbum,deleteAlbum, checkAdmin} from "../controller/admin.controller.js";
+import { checkAdmin, createAlbum, createSong, deleteAlbum, deleteSong } from "../controller/admin.controller.js";
 import { protectRoute, requireAdmin } from "../middleware/auth.middleware.js";
+
 const router = Router();
 
-//slighlty optimised clean code
-router.use(protectRoute,requireAdmin);
+router.use(protectRoute, requireAdmin);
 
 router.get("/check", checkAdmin);
 

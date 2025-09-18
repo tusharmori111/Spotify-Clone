@@ -1,10 +1,30 @@
 import mongoose from "mongoose";
 import { Song } from "../models/song.model.js";
 import { config } from "dotenv";
+import path from "path";
+import { time } from "console";
+import { title } from "process";
 
-config();
+// Load .env from backend folder
+config({ path: path.resolve(process.cwd(), "../../.env") });
+
+
 
 const songs = [
+	{
+		title: "Young and Beautiful",
+		artist: "Lana Del Rey",
+		imageUrl: "/cover-images/lana.jpeg",
+		audioUrl: "/songs/lana1.mp3",
+		duration: 236, // 3 min 56 sec
+	},
+	{
+		title: "Say Yes To Heaven",
+		artist: "Lana Del Rey",
+		imageUrl: "/cover-images/lana2.jpeg",
+		audioUrl: "/songs/lana2.mp3",
+		duration: 206, // 3 min 27 sec
+	},
 	{
 		title: "Stay With Me",
 		artist: "Sarah Mitchell",
